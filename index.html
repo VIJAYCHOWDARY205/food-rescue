@@ -1,0 +1,1179 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodRescue | Share Food, Spread Hope</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fff9;
+            color: #222;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            background: #0b6b3a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd166;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd166;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 8%;
+            background: linear-gradient(
+                rgba(5, 80, 40, 0.88),
+                rgba(5, 80, 40, 0.88)
+            ),
+            url("food.jpg");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #ffd166;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #ffd166;
+            color: #222;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-white {
+            background: white;
+            color: #0b6b3a;
+        }
+
+        /* ================= SECTION ================= */
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #0b6b3a;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .step-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            color: #0b6b3a;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ================= IMPACT ================= */
+
+        .impact {
+            background: #0b6b3a;
+            color: white;
+        }
+
+        .impact .section-title h2 {
+            color: white;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .impact-card {
+            padding: 25px;
+        }
+
+        .impact-card h2 {
+            font-size: 45px;
+            color: #ffd166;
+        }
+
+        .impact-card p {
+            font-size: 18px;
+            margin-top: 8px;
+        }
+
+        /* ================= FOOD DONATIONS ================= */
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .food-image {
+            height: 190px;
+            background: #dff5e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+        }
+
+        .food-info {
+            padding: 22px;
+        }
+
+        .food-info h3 {
+            color: #0b6b3a;
+            margin-bottom: 10px;
+        }
+
+        .food-info p {
+            margin: 7px 0;
+            color: #555;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #dff5e8;
+            color: #08783e;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* ================= FORMS ================= */
+
+        .forms {
+            background: #eef9f2;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-container h3 {
+            text-align: center;
+            color: #0b6b3a;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #0b6b3a;
+            color: white;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #084f2b;
+        }
+
+        /* ================= VOLUNTEERS ================= */
+
+        .volunteer {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .volunteer-text {
+            flex: 1;
+        }
+
+        .volunteer-text h2 {
+            font-size: 40px;
+            color: #0b6b3a;
+            margin-bottom: 20px;
+        }
+
+        .volunteer-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .volunteer-box {
+            flex: 1;
+            background: #0b6b3a;
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .volunteer-box h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .volunteer-box ul {
+            list-style: none;
+            line-height: 2;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            background: #f1fff5;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .contact-card h3 {
+            color: #0b6b3a;
+            margin-bottom: 10px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #063d23;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 8px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .steps,
+            .impact-grid,
+            .food-grid,
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .volunteer {
+                flex-direction: column;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .steps,
+            .impact-grid,
+            .food-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 50px 5%;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        🍱 Food<span>Rescue</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#how">How It Works</a>
+        <a href="#food">Donations</a>
+        <a href="#volunteer">Volunteers</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Don't Waste Food.
+            <span>Share It.</span>
+        </h1>
+
+        <p>
+            Every day, restaurants have perfectly edible food left over.
+            Instead of throwing it away, FoodRescue connects restaurants
+            with volunteers who deliver the food to people in need.
+        </p>
+
+        <a href="#donate" class="btn">
+            🍱 Donate Food
+        </a>
+
+        <a href="#volunteer" class="btn btn-white">
+            🧑‍🤝‍🧑 Become a Volunteer
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section id="how">
+
+    <div class="section-title">
+
+        <h2>How FoodRescue Works</h2>
+
+        <p>
+            Four simple steps can turn wasted food into someone's meal.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-icon">🏪</div>
+
+            <h3>1. Restaurant</h3>
+
+            <p>
+                Restaurants register and inform us when they have
+                safe, surplus food available.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-icon">📦</div>
+
+            <h3>2. Food Collection</h3>
+
+            <p>
+                Volunteers receive the donation details and
+                collect the food from the restaurant.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-icon">🛵</div>
+
+            <h3>3. Delivery</h3>
+
+            <p>
+                Volunteers transport the food safely to
+                nearby communities and shelters.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-icon">❤️</div>
+
+            <h3>4. Helping People</h3>
+
+            <p>
+                The donated food reaches people who need
+                a nutritious meal.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= IMPACT ================= -->
+
+<section class="impact">
+
+    <div class="section-title">
+
+        <h2>Our Impact</h2>
+
+        <p>
+            Together, we can reduce food waste and fight hunger.
+        </p>
+
+    </div>
+
+
+    <div class="impact-grid">
+
+        <div class="impact-card">
+
+            <h2>5,250+</h2>
+
+            <p>Meals Delivered</p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <h2>120+</h2>
+
+            <p>Restaurant Partners</p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <h2>350+</h2>
+
+            <p>Active Volunteers</p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <h2>2,800kg</h2>
+
+            <p>Food Rescued</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= AVAILABLE FOOD ================= -->
+
+<section id="food">
+
+    <div class="section-title">
+
+        <h2>Available Food Donations</h2>
+
+        <p>
+            These are examples of food donations available for collection.
+        </p>
+
+    </div>
+
+
+    <div class="food-grid">
+
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍚
+            </div>
+
+            <div class="food-info">
+
+                <h3>Rice & Curry</h3>
+
+                <p>🏪 Sri Lakshmi Restaurant</p>
+
+                <p>📍 Vijayawada</p>
+
+                <p>🍱 Quantity: 35 meals</p>
+
+                <span class="status">
+                    Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🍛
+            </div>
+
+            <div class="food-info">
+
+                <h3>Vegetable Meals</h3>
+
+                <p>🏪 Green Leaf Restaurant</p>
+
+                <p>📍 Vijayawada</p>
+
+                <p>🍱 Quantity: 25 meals</p>
+
+                <span class="status">
+                    Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="food-card">
+
+            <div class="food-image">
+                🥪
+            </div>
+
+            <div class="food-info">
+
+                <h3>Fresh Sandwiches</h3>
+
+                <p>🏪 Food Corner</p>
+
+                <p>📍 Vijayawada</p>
+
+                <p>🍱 Quantity: 20 meals</p>
+
+                <span class="status">
+                    Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= DONATION FORM ================= -->
+
+<section class="forms" id="donate">
+
+    <div class="section-title">
+
+        <h2>Donate Surplus Food</h2>
+
+        <p>
+            Restaurants can register their surplus food here.
+        </p>
+
+    </div>
+
+
+    <div class="form-container">
+
+        <h3>Restaurant Food Donation</h3>
+
+        <form id="donationForm">
+
+            <div class="form-group">
+
+                <label>Restaurant Name</label>
+
+                <input
+                    type="text"
+                    id="restaurant"
+                    placeholder="Enter restaurant name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Contact Number</label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="Enter contact number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Food Type</label>
+
+                <select id="foodType" required>
+
+                    <option value="">Select Food Type</option>
+
+                    <option>Rice & Curry</option>
+
+                    <option>Meals</option>
+
+                    <option>Vegetarian Food</option>
+
+                    <option>Bakery Items</option>
+
+                    <option>Fruits</option>
+
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Number of Meals</label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    placeholder="Example: 50"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Pickup Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Restaurant pickup location"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Additional Information</label>
+
+                <textarea
+                    id="message"
+                    placeholder="Enter details about the food..."
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                🍱 Submit Food Donation
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= VOLUNTEERS ================= -->
+
+<section id="volunteer">
+
+    <div class="volunteer">
+
+        <div class="volunteer-text">
+
+            <h2>Become a FoodRescue Volunteer</h2>
+
+            <p>
+                Volunteers are the heart of our mission. You can help
+                collect surplus food from restaurants and deliver it
+                safely to people who need it.
+            </p>
+
+            <p>
+                Even a few hours of your time can help provide meals
+                to families, elderly people, shelter homes and
+                communities in need.
+            </p>
+
+            <a href="#join" class="btn">
+                Join Us ❤️
+            </a>
+
+        </div>
+
+
+        <div class="volunteer-box">
+
+            <h3>As a Volunteer You Can:</h3>
+
+            <ul>
+
+                <li>✔ Collect food from restaurants</li>
+
+                <li>✔ Transport food safely</li>
+
+                <li>✔ Deliver meals to communities</li>
+
+                <li>✔ Help reduce food waste</li>
+
+                <li>✔ Support people in need</li>
+
+                <li>✔ Make a positive social impact</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= VOLUNTEER FORM ================= -->
+
+<section class="forms" id="join">
+
+    <div class="section-title">
+
+        <h2>Join as a Volunteer</h2>
+
+        <p>
+            Register today and become part of the FoodRescue movement.
+        </p>
+
+    </div>
+
+
+    <div class="form-container">
+
+        <h3>Volunteer Registration</h3>
+
+        <form id="volunteerForm">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="volunteerName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="volunteerPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    id="volunteerEmail"
+                    placeholder="Enter email"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Area</label>
+
+                <input
+                    type="text"
+                    id="volunteerArea"
+                    placeholder="Enter your area"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Availability</label>
+
+                <select id="availability" required>
+
+                    <option value="">
+                        Select Availability
+                    </option>
+
+                    <option>
+                        Morning
+                    </option>
+
+                    <option>
+                        Afternoon
+                    </option>
+
+                    <option>
+                        Evening
+                    </option>
+
+                    <option>
+                        Weekends
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn">
+
+                🧑‍🤝‍🧑 Become a Volunteer
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact" id="contact">
+
+    <div class="section-title">
+
+        <h2>Contact FoodRescue</h2>
+
+        <p>
+            Have questions or want to partner with us?
+            Get in touch.
+        </p>
+
+    </div>
+
+
+    <div class="contact-grid">
+
+
+        <div class="contact-card">
+
+            <div class="icon">📞</div>
+
+            <h3>Phone</h3>
+
+            <p>+91 98765 43210</p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="icon">📧</div>
+
+            <h3>Email</h3>
+
+            <p>hello@foodrescue.org</p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="icon">📍</div>
+
+            <h3>Location</h3>
+
+            <p>Vijayawada, Andhra Pradesh</p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>🍱 FoodRescue</h2>
+
+    <p>
+        Don't Waste Food • Share Food • Spread Hope
+    </p>
+
+    <p>
+        © 2026 FoodRescue. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // FOOD DONATION FORM
+
+    document
+        .getElementById("donationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let restaurant =
+                document.getElementById("restaurant").value;
+
+            let foodType =
+                document.getElementById("foodType").value;
+
+            let quantity =
+                document.getElementById("quantity").value;
+
+            alert(
+                "Thank you " + restaurant +
+                "!\n\nYour food donation has been registered." +
+                "\n\nFood: " + foodType +
+                "\nMeals: " + quantity +
+                "\n\nOur volunteer team will contact you soon."
+            );
+
+            this.reset();
+
+        });
+
+
+    // VOLUNTEER FORM
+
+    document
+        .getElementById("volunteerForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name =
+                document.getElementById("volunteerName").value;
+
+            alert(
+                "Thank you " + name +
+                "!\n\nYour volunteer registration was successful." +
+                "\n\nWelcome to the FoodRescue family ❤️"
+            );
+
+            this.reset();
+
+        });
+
+
+</script>
+
+
+</body>
+</html>
+```
